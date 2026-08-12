@@ -1,0 +1,21 @@
+{
+  "name": "adicall",
+  "version": "1.0.0",
+  "description": "adicall Multi-Party WebRTC Video Calling App",
+  "main": "main.js",
+  "scripts": {
+    "build": "browserify ./public/main.js -o ./public/bundle.js",
+    "prestart": "npm run build",
+    "start": "node server.js",
+    "dev": "npm run build && node server.js"
+  },
+  "author": "Aditya",
+  "dependencies": {
+    "express": "^4.16.4",
+    "simple-peer": "^9.2.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "watchify": "^4.0.0"
+  }
+}
