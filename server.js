@@ -63,11 +63,16 @@ function getLocalIP() {
     return 'localhost'
 }
 
-http.listen(port, '0.0.0.0', () => {
-    const ip = getLocalIP()
-    console.log(`\n==================================================`)
-    console.log(`  adicall Video Room is Running!`)
-    console.log(`  - Local:   http://localhost:${port}`)
-    console.log(`  - Mobile:  http://${ip}:${port} (connect phone to same Wi-Fi)`)
-    console.log(`==================================================\n`)
-})
+if (require.main === module) {
+    http.listen(port, '0.0.0.0', () => {
+        const ip = getLocalIP()
+        console.log(`\n==================================================`)
+        console.log(`  adicall Video Room is Running!`)
+        console.log(`  - Local:   http://localhost:${port}`)
+        console.log(`  - Mobile:  http://${ip}:${port} (connect phone to same Wi-Fi)`)
+        console.log(`==================================================\n`)
+    })
+}
+
+module.exports = app
+
