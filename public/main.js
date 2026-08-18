@@ -1,5 +1,6 @@
 const Peer = require("simple-peer");
-const socket = io();
+const serverUrl = window.SIGNALING_SERVER || window.location.origin;
+const socket = io(serverUrl);
 
 const videoGrid = document.querySelector("#videoGrid");
 const localVideo = document.querySelector("#localVideo");

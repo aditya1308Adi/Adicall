@@ -7542,7 +7542,8 @@ function config (name) {
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{}],31:[function(require,module,exports){
 const Peer = require("simple-peer");
-const socket = io();
+const serverUrl = window.SIGNALING_SERVER || window.location.origin;
+const socket = io(serverUrl);
 
 const videoGrid = document.querySelector("#videoGrid");
 const localVideo = document.querySelector("#localVideo");
